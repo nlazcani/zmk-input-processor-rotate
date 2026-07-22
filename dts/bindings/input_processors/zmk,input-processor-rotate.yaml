@@ -1,0 +1,20 @@
+description: Rotate pointer REL_X/REL_Y motion by a fixed angle (degrees).
+
+compatible: "zmk,input-processor-rotate"
+
+properties:
+  "#input-processor-cells":
+    type: int
+    required: true
+    const: 0
+  track-remainders:
+    type: boolean
+    description: |
+      Required by the ZMK input listener framework. This processor keeps no
+      remainders, so leave it unset.
+  angle:
+    type: int
+    required: true
+    description: |
+      Rotation angle in degrees. Positive rotates one way, negative the other.
+      Applied to REL_X/REL_Y as a 2D rotation (integer sine table, no libm).

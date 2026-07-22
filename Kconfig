@@ -1,0 +1,6 @@
+config ZMK_INPUT_PROCESSOR_ROTATE
+    bool "Rotate input processor"
+    default y
+    depends on DT_HAS_ZMK_INPUT_PROCESSOR_ROTATE_ENABLED
+    help
+      Rotate pointer REL_X/REL_Y motion by a fixed angle (degrees).
